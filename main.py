@@ -11,6 +11,8 @@ def write_entry() -> Path:
         raise ValueError("subject line out of range")
     if "deleted immediately" not in SUBJECT:
         raise ValueError("the reporter must plainly be at fault")
+    if "\n" in SUBJECT or not SUBJECT.startswith("Bug: "):
+        raise ValueError("must stay one bug-report subject line")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(SUBJECT, encoding="utf-8")
